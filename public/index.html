@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portal Autores & Obras — descubra escritores, livros e publicações em destaque." />
+    <title>Portal de Autores — Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Seu CSS -->
+    <link href="assets\css\styles.css" rel="stylesheet" />
+</head>
+
+<body id="topo">
+    <header class="bg-white border-bottom shadow-sm">
+        <div class="container py-3 d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <div class="text-center text-md-start">
+                <h1 class="h3 mb-1">Autores & Obras</h1>
+                <p class="text-muted mb-0">Descubra autores, livros e publicações</p>
+            </div>
+            <form class="d-flex mt-3 mt-md-0" role="search">
+                <input class="form-control me-2" type="search" placeholder="Pesquisar autor ou obra"
+                    aria-label="Pesquisar" />
+                <button class="btn btn-primary" type="submit">Pesquisar</button>
+            </form>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#topo">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#autores">Autores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#obras">Obras</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categorias">Categorias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Destaque -->
+    <main class="container my-5">
+
+        <section id="inicio" class="mb-5">
+            <div class="card">
+                <div class="position-relative">
+                    <a href="detalhes.html?autorId=2"> <!-- <-- link para detalhe do autor -->
+                        <img src="https://picsum.photos/id/1011/1200/400" class="card-img-top" alt="Imagem destaque" />
+                    </a>
+                    <a href="detalhes.html?autorId=2"
+                        class="badge bg-primary position-absolute top-0 start-0 m-3 text-decoration-none">
+                        Destaque
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <h2 class="card-title">
+                        <a href="detalhes.html?autorId=2" class="text-decoration-none text-dark">Autor em foco: Karla
+                            Ghale</a>
+                    </h2>
+                    <p class="card-text">
+                        Karla Ghale é uma escritora e poeta reconhecida por abordar temas de autodescoberta e natureza
+                        em suas
+                        obras.
+                        Especialista em literatura contemporânea, já recebeu prêmios e reconhecimentos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="obras" class="mb-5">
+            <h2 class="mb-4">Publicações recentes</h2>
+            <div class="row g-4" id="publications-row">
+            </div>
+        </section>
+
+        <!-- Autores em destaque -->
+        <section id="autores" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Autores em destaque</h2>
+                <div>
+                    <a href="cadastro_autor.html" class="btn btn-primary">+ Cadastrar autor</a>
+                    <a href="autores.html" class="btn btn-primary">Ver todos os autores</a>
+                </div>
+            </div>
+
+            <a href="detalhes.html?autorId=2" class="text-decoration-none text-dark">
+                <div class="card p-3 d-flex flex-row align-items-center">
+                    <img src="https://picsum.photos/id/1027/200/200" class="rounded me-3" alt="Foto do autor" />
+                    <div>
+                        <h3>Karla Ghale</h3>
+                        <p class="mb-0">
+                            Karla Ghale é escritora e poeta, conhecida por explorar temas de autodescoberta e natureza.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+
+        <!-- Categorias -->
+        <section id="categorias" class="mb-5">
+            <h2 class="mb-4">Categorias</h2>
+            <p>Explore categorias como Poesia, Romance, Contos, Infantil e mais.</p>
+        </section>
+    </main>
+
+    <!-- footer - substitua pelo bloco abaixo -->
+    <footer id="contato" class="bg-dark text-white py-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <p class="mb-1">&copy; 2025 — Gustavo Menezes Barbosa | Projeto: Autores e Produções</p>
+                <nav>
+                    <a href="#" class="text-white text-decoration-none me-2">Termos</a> ·
+                    <a href="#" class="text-white text-decoration-none mx-2">Privacidade</a> ·
+                    <a href="#" class="text-white text-decoration-none ms-2">Ajuda</a>
+                </nav>
+            </div>
+
+            <!-- espaço à direita (o cartão ficará posicionado em fixed no desktop) -->
+            <div aria-hidden="true"></div>
+
+            <!-- Cartão do aluno: fica FIXED no canto inferior direito em desktop; em mobile vira parte do footer -->
+            <div class="student-card bg-white text-dark p-2 rounded shadow-sm d-flex align-items-center" role="note">
+                <img src="assets\img\gugu.png" alt="Foto de Gustavo Menezes Barbosa"
+                    class="student-photo rounded-circle me-2">
+                <div class="student-info">
+                    <div class="mb-3 mb-md-0 text-start">
+                        <p class="mb-1 fw-bold">Gustavo Menezes Barbosa</p>
+                        <p class="mb-1">Engenharia de Software</p>
+                    </div>
+                    <div class="mt-1">
+                        <a href="https://github.com/GustavoMBarbosa" target="_blank" rel="noreferrer"
+                            class="social-link me-2" aria-label="GitHub">
+                            <!-- GitHub SVG -->
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+              0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
+              -.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2
+              -3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6
+              7.6 0 018 4.6c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
+              1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55
+              .38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/gustavo-barbosa-7596a52a5" target="_blank" rel="noreferrer"
+                            class="social-link" aria-label="LinkedIn">
+                            <!-- LinkedIn SVG -->
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v15H0V8zm7.5 0h4.8v2.1h.1c.7-1.3 2.4-2.7 5-2.7 5.3 0 6.2 3.5 6.2 8V23h-5V15.6c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.9-2.8 3.8V23H7.5V8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- app.js (defer para garantir o DOM pronto) -->
+    <script src="assets/js/app.js" defer></script>
+</body>
+
+</html>

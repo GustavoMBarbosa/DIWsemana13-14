@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Autor</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #f9f9f9;
+    }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h2 class="mb-4 text-center">Cadastrar Novo Autor</h2>
+
+    <form id="formAutor">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome completo</label>
+        <input type="text" id="nome" class="form-control" placeholder="Ex: Clarice Lispector" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="bio" class="form-label">Biografia</label>
+        <textarea id="bio" class="form-control" rows="4" placeholder="Breve descrição do autor..." required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="foto" class="form-label">URL da Foto</label>
+        <input type="url" id="foto" class="form-control" placeholder="Ex: https://picsum.photos/200" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Cadastrar Autor</button>
+    </form>
+
+    <div id="msg" class="mt-3 text-center fw-bold"></div>
+
+    <div class="text-center mt-4">
+      <a href="index.html" class="text-decoration-none">&larr; Voltar à página inicial</a>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = "http://localhost:3000/autores";
+    const form = document.getElementById("formAutor");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const bio = document.getElementById("bio").value.trim();
+      const foto = document.getElementById("foto").value.trim();
+
+      if (!nome || !bio || !foto) {
+        msg.textContent = "Preencha todos os campos corretamente.";
+        msg.classList.add("text-danger");
+        return;
+      }
+
+      const novoAutor = { nome, bio, foto };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(novoAutor)
+        });
+
+        if (!res.ok) throw new Error("Erro ao cadastrar autor");
+
+        msg.textContent = "Autor cadastrado com sucesso!";
+        msg.classList.remove("text-danger");
+        msg.classList.add("text-success");
+
+        form.reset();
+
+      } catch (error) {
+        console.error(error);
+        msg.textContent = "Erro ao cadastrar o autor.";
+        msg.classList.add("text-danger");
+      }
+    });
+  </script>
+</body>
+</html>
